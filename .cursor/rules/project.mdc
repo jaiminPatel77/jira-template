@@ -1,0 +1,66 @@
+# Angular 20 Rules
+- Standalone components only. No NgModules.
+- Use Angular Signals for component/service state where it improves readability.
+- Use RxJS for HTTP streams and async API flows.
+- Strong typing everywhere. Never use any.
+- Never use the non-null assertion operator (!).
+- Never use unnecessary type assertions/casts.
+- No inheritance.
+- No abstract base classes.
+- No generic helper/util classes.
+- Prefer small pure reusable functions and composition.
+- Business logic lives in services, never directly in components.
+- All API communication goes through typed services.
+- Reactive Forms only, with typed FormGroup/FormControl.
+- No template-driven forms.
+- Use functional guards.
+- Use functional interceptors.
+- Do not initialize app-created values with null.
+- Use undefined for app-created optional values.
+- Null is acceptable only when returned by Angular, browser APIs, or external libraries.
+- Components must stay small and focused.
+- Follow SOLID and clean code principles.
+
+# .NET 8 Rules
+- Strong typing everywhere.
+- Nullable reference types enabled and respected.
+- No generic repository pattern.
+- Controllers are thin.
+- Business logic lives in Application services.
+- Never expose EF Core entities directly from controllers.
+- Always map entities to DTOs.
+- Use async/await throughout.
+- Pass CancellationToken on I/O-bound calls.
+- Use FluentValidation for request validation.
+- Use enums instead of magic strings.
+- Validate all inputs.
+- Return consistent error responses.
+- Keep methods short and single-purpose.
+- Use dependency injection.
+- Constructor injection only.
+- Follow SOLID and clean code principles.
+
+# Concurrency & Ordering
+- Issue number generation must use row-locking + retry, never a bare "max + 1" read.
+- RankOrder is recalculated by simple sequential re-indexing of the affected column(s)
+  on every move/reorder. Do not implement fractional/gap-based ranking in MVP.
+- Any endpoint that changes an issue's Status (direct status endpoint, board move,
+  backlog move-to-board) must apply the same RankOrder placement, CompletedAt, and
+  activity-logging rules. There is exactly one status-change behavior, reused everywhere.
+
+# Ownership & Roles
+- A project has exactly one Owner (ProjectRole.Owner), fixed at creation to the
+  creator. No endpoint may reassign, demote, or remove the Owner in MVP.
+- UserRole.Admin is a global override: an Admin can access/manage any project
+  regardless of ProjectMember status. ProjectRole governs permissions only for users
+  who are members of that specific project. Do not conflate the two.
+
+# Product Scope
+- Build a Jira-style Kanban app, not an exact Jira clone.
+- Use Issue terminology in code and UI.
+- Do not add sprint, attachments, SignalR, email, subtasks, custom workflows,
+  reports, avatar upload, or ownership transfer in MVP.
+- Backlog is separate from board; moving an issue back into Backlog from the board
+  is out of MVP scope.
+- Frontend models and backend DTOs must match field-for-field.
+- Prefer explicit readable code over clever abstractions.
